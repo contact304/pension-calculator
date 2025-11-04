@@ -1,87 +1,255 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
+<head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Pension Comparison Calculator</title>
-
   <link rel="stylesheet" href="style.css" />
-
-  <!-- ✅ Chart.js and Plugin must come BEFORE script.js -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels"></script>
-  <script src="script.js" defer></script>
+  <script defer src="script.js"></script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 40px;
+      background-color: #f3f8fc;
+      color: #333;
+    }
+
+    h1 {
+      color: #003366;
+      text-align: center;
+    }
+
+    h2 {
+      margin-top: 30px;
+      color: #003366;
+    }
+
+    label {
+      display: block;
+      margin-top: 15px;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      margin: 5px 0 10px;
+    }
+
+    .calculator {
+      background: white;
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      max-width: 600px;
+      margin: 20px auto;
+    }
+
+    .summary-box {
+      margin: 25px auto;
+      padding: 15px;
+      border-radius: 10px;
+      background-color: #f7f9fc;
+      border: 1px solid #d1d8e0;
+      text-align: center;
+      box-shadow: 0 0 5px rgba(0,0,0,0.1);
+      max-width: 600px;
+    }
+
+    .summary-box h3 {
+      margin-bottom: 10px;
+      color: #003366;
+    }
+
+    .chart-section {
+      max-width: 600px;
+      margin: 30px auto;
+      padding: 20px;
+      background: #ffffff;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+
+    .chart-section h3 {
+      color: #003366;
+      margin-bottom: 10px;
+    }
+  </style>
 </head>
+<body>
+  <h1>Pension Comparison Calculator</h1>
+  <p>Use the sliders below to explore your pension outcomes.</p>
+  <p><em>Scheme in use: <span id="schemeName">AFPS 15</span></em></p>
 
+  <div class="calculator">
+    <h2>Military Service Breakdown</h2>
 
-  <body>
-    <h1>Pension Comparison Calculator</h1>
-    <p>Use the sliders below to explore your pension outcomes.</p>
-    <p><em>Scheme in use: <span id="schemeName">AFPS 15</span></em></p>
+    <label for="salary">Final Military Salary (£): <span id="salaryValue">40000</span></label>
+    <input type="range" id="salary" min="20000" max="80000" step="1000" value="40000" />
 
-    <div class="calculator">
-      <h2>Military Service Breakdown</h2>
+    <label for="years75">Years in AFPS 75: <span id="years75Value">0</span></label>
+    <input type="range" id="years75" min="0" max="40" value="0" />
 
-      <label for="salary">Final Military Salary (£):
-        <span id="salaryValue">40000</span>
-      </label>
-      <input type="range" id="salary" min="20000" max="80000" step="1000" value="40000">
+    <label for="years05">Years in AFPS 05: <span id="years05Value">0</span></label>
+    <input type="range" id="years05" min="0" max="40" value="0" />
 
-      <label for="years75">Years in AFPS 75:
-        <span id="years75Value">0</span>
-      </label>
-      <input type="range" id="years75" min="0" max="40" value="0">
+    <label for="years15">Years in AFPS 15: <span id="years15Value">10</span></label>
+    <input type="range" id="years15" min="0" max="40" value="10" />
 
-      <label for="years05">Years in AFPS 05:
-        <span id="years05Value">0</span>
-      </label>
-      <input type="range" id="years05" min="0" max="40" value="0">
+    <h2>Civilian Pension</h2>
 
-      <label for="years15">Years in AFPS 15:
-        <span id="years15Value">10</span>
-      </label>
-      <input type="range" id="years15" min="0" max="40" value="10">
+    <label for="monthlyContribution">Your Monthly Contribution (£): <span id="monthlyContributionValue">200</span></label>
+    <input type="range" id="monthlyContribution" min="0" max="1000" step="10" value="200" />
 
-      <h2>Civilian Pension</h2>
+    <label for="employerMatch">Employer Contribution (%): <span id="employerMatchValue">5</span></label>
+    <input type="range" id="employerMatch" min="0" max="20" step="0.5" value="5" />
 
-      <label for="monthlyContribution">Your Monthly Contribution (£):
-        <span id="monthlyContributionValue">200</span>
-      </label>
-      <input type="range" id="monthlyContribution" min="0" max="1000" step="10" value="200">
+    <label for="civilianYears">Civilian Pension Years: <span id="civilianYearsValue">15</span></label>
+    <input type="range" id="civilianYears" min="0" max="40" value="15" />
 
-      <label for="employerMatch">Employer Contribution (%):
-        <span id="employerMatchValue">5</span>
-      </label>
-      <input type="range" id="employerMatch" min="0" max="20" step="0.5" value="5">
+    <label for="growthRate">Annual Growth Rate (%): <span id="growthRateValue">3</span></label>
+    <input type="range" id="growthRate" min="0" max="10" step="0.5" value="3" />
 
-      <label for="civilianYears">Civilian Pension Years:
-        <span id="civilianYearsValue">15</span>
-      </label>
-      <input type="range" id="civilianYears" min="0" max="40" value="15">
+    <h2>Results</h2>
+    <p>AFPS 75 Pension: £<span id="pension75">0</span></p>
+    <p>AFPS 05 Pension: £<span id="pension05">0</span></p>
+    <p>AFPS 15 Pension: £<span id="pension15">0</span></p>
+    <p>Civilian Pension (pot): £<span id="civilianPension">0</span></p>
+    <p><strong>Total Annual Pension: £<span id="totalPension">0</span></strong></p>
+    <p><strong>Estimated Monthly Income: £<span id="monthlyPension">0</span></strong></p>
+  </div>
 
-      <label for="growthRate">Annual Growth Rate (%):
-        <span id="growthRateValue">3</span>
-      </label>
-      <input type="range" id="growthRate" min="0" max="10" step="0.5" value="3">
+  <div id="summaryBox" class="summary-box">
+    <h3>Your Estimated Retirement Summary</h3>
+    <p id="summaryText">Adjust the sliders to see your pension estimate here.</p>
+  </div>
 
-      <h2>Results</h2>
-      <p>AFPS 75 Pension: £<span id="pension75">0</span></p>
-      <p>AFPS 05 Pension: £<span id="pension05">0</span></p>
-      <p>AFPS 15 Pension: £<span id="pension15">0</span></p>
-      <p>Civilian Pension (pot): £<span id="civilianPension">0</span></p>
-      <p><strong>Total Annual Pension: £<span id="totalPension">0</span></strong></p>
-      <p><strong>Estimated Monthly Income: £<span id="monthlyPension">0</span></strong></p>
-    </div>
+  <div class="chart-section">
+    <h3>Pension Breakdown</h3>
+    <canvas id="pensionChart" width="400" height="300"></canvas>
+  </div>
 
-    <div id="summaryBox" class="summary-box">
-      <h3>Your Estimated Retirement Summary</h3>
-      <p id="summaryText">Adjust the sliders to see your pension estimate here.</p>
-    </div>
-    <div class="chart-section">
-  <h3>Pension Breakdown</h3>
-  <canvas id="pensionChart" width="400" height="300"></canvas>
-</div>
-  </body>
+  <script>
+    const $ = (id) => document.getElementById(id);
+    const addInputListener = (id, fn) => {
+      const el = $(id);
+      if (el) el.addEventListener("input", fn);
+    };
+
+    let pensionChart;
+
+    function updateCalculator() {
+      const salary = parseFloat($("salary").value) || 0;
+      const years75 = parseFloat($("years75").value) || 0;
+      const years05 = parseFloat($("years05").value) || 0;
+      const years15 = parseFloat($("years15").value) || 0;
+      const monthlyContribution = parseFloat($("monthlyContribution").value) || 0;
+      const employerMatch = parseFloat($("employerMatch").value) || 0;
+      const civilianYears = parseFloat($("civilianYears").value) || 0;
+      const growthRate = parseFloat($("growthRate").value) || 0;
+
+      $("salaryValue").textContent = salary.toLocaleString();
+      $("years75Value").textContent = years75;
+      $("years05Value").textContent = years05;
+      $("years15Value").textContent = years15;
+      $("monthlyContributionValue").textContent = monthlyContribution.toLocaleString();
+      $("employerMatchValue").textContent = employerMatch;
+      $("civilianYearsValue").textContent = civilianYears;
+      $("growthRateValue").textContent = growthRate;
+
+      const accrual75 = 1 / 60;
+      const accrual05 = 1 / 70;
+      const accrual15 = 1 / 47;
+
+      const pension75 = salary * accrual75 * years75;
+      const pension05 = salary * accrual05 * years05 * 1.05;
+      const pension15 = salary * accrual15 * years15 * 0.95;
+
+      const employeeAnnual = monthlyContribution * 12;
+      const employerAnnual = employeeAnnual * (employerMatch / 100);
+      const totalAnnualContribution = employeeAnnual + employerAnnual;
+
+      const growthFactor = Math.pow(1 + growthRate / 100, civilianYears);
+      const civilianPot = totalAnnualContribution * civilianYears * growthFactor;
+      const civilianIncome = civilianPot * 0.04;
+
+      const totalAnnual = pension75 + pension05 + pension15 + civilianIncome;
+      const monthlyPension = totalAnnual / 12;
+
+      $("pension75").textContent = Math.round(pension75).toLocaleString();
+      $("pension05").textContent = Math.round(pension05).toLocaleString();
+      $("pension15").textContent = Math.round(pension15).toLocaleString();
+      $("civilianPension").textContent = Math.round(civilianPot).toLocaleString();
+      $("totalPension").textContent = Math.round(totalAnnual).toLocaleString();
+      $("monthlyPension").textContent = Math.round(monthlyPension).toLocaleString();
+
+      const summaryEl = $("summaryText");
+      if (summaryEl) {
+        const totalFormatted = Math.round(monthlyPension).toLocaleString();
+        summaryEl.textContent =
+          monthlyPension > 0
+            ? `Based on your inputs, your estimated combined pension income could be about £${totalFormatted} per month.`
+            : "Adjust the sliders to see your pension estimate here.";
+      }
+
+      const ctx = $("pensionChart");
+      if (ctx) {
+        const data = [pension75, pension05, pension15, civilianIncome];
+        const labels = ["AFPS 75", "AFPS 05", "AFPS 15", "Civilian"];
+
+        if (pensionChart) {
+          pensionChart.data.datasets[0].data = data;
+          pensionChart.update();
+        } else {
+          pensionChart = new Chart(ctx, {
+            type: "doughnut",
+            data: {
+              labels: labels,
+              datasets: [
+                {
+                  data: data,
+                  backgroundColor: ["#00509e", "#0074cc", "#66a3ff", "#ffcc00"],
+                  borderWidth: 1,
+                },
+              ],
+            },
+            options: {
+              plugins: {
+                legend: { position: "bottom" },
+                datalabels: {
+                  color: "#000",
+                  font: { weight: "bold" },
+                  formatter: (value, ctx) => {
+                    if (value < 1) return "";
+                    const total = ctx.chart.data.datasets[0].data.reduce((a, b) => a + b, 0);
+                    const percent = ((value / total) * 100).toFixed(1);
+                    return `£${Math.round(value).toLocaleString()} (${percent}%)`;
+                  },
+                },
+              },
+            },
+            plugins: [ChartDataLabels],
+          });
+        }
+      }
+    }
+
+    [
+      "salary",
+      "years75",
+      "years05",
+      "years15",
+      "monthlyContribution",
+      "employerMatch",
+      "civilianYears",
+      "growthRate",
+    ].forEach((id) => addInputListener(id, updateCalculator));
+
+    document.addEventListener("DOMContentLoaded", updateCalculator);
+  </script>
+</body>
 </html>
+
 
 
