@@ -1,14 +1,87 @@
-<html>
+<!DOCTYPE html>
 <html lang="en">
-<head>
+  <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pension Comparison Project</title>
-  <link rel="stylesheet" href="style.css">
+  <title>Pension Comparison Calculator</title>
+
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- ✅ Chart.js and Plugin must come BEFORE script.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels"></script>
   <script src="script.js" defer></script>
 </head>
+
+
   <body>
-    <h1>Welcome to the Pension Comparison Project</h1>
-    <p>This is your local website folder. We'll add the calculator soon!</p>
+    <h1>Pension Comparison Calculator</h1>
+    <p>Use the sliders below to explore your pension outcomes.</p>
+    <p><em>Scheme in use: <span id="schemeName">AFPS 15</span></em></p>
+
+    <div class="calculator">
+      <h2>Military Service Breakdown</h2>
+
+      <label for="salary">Final Military Salary (£):
+        <span id="salaryValue">40000</span>
+      </label>
+      <input type="range" id="salary" min="20000" max="80000" step="1000" value="40000">
+
+      <label for="years75">Years in AFPS 75:
+        <span id="years75Value">0</span>
+      </label>
+      <input type="range" id="years75" min="0" max="40" value="0">
+
+      <label for="years05">Years in AFPS 05:
+        <span id="years05Value">0</span>
+      </label>
+      <input type="range" id="years05" min="0" max="40" value="0">
+
+      <label for="years15">Years in AFPS 15:
+        <span id="years15Value">10</span>
+      </label>
+      <input type="range" id="years15" min="0" max="40" value="10">
+
+      <h2>Civilian Pension</h2>
+
+      <label for="monthlyContribution">Your Monthly Contribution (£):
+        <span id="monthlyContributionValue">200</span>
+      </label>
+      <input type="range" id="monthlyContribution" min="0" max="1000" step="10" value="200">
+
+      <label for="employerMatch">Employer Contribution (%):
+        <span id="employerMatchValue">5</span>
+      </label>
+      <input type="range" id="employerMatch" min="0" max="20" step="0.5" value="5">
+
+      <label for="civilianYears">Civilian Pension Years:
+        <span id="civilianYearsValue">15</span>
+      </label>
+      <input type="range" id="civilianYears" min="0" max="40" value="15">
+
+      <label for="growthRate">Annual Growth Rate (%):
+        <span id="growthRateValue">3</span>
+      </label>
+      <input type="range" id="growthRate" min="0" max="10" step="0.5" value="3">
+
+      <h2>Results</h2>
+      <p>AFPS 75 Pension: £<span id="pension75">0</span></p>
+      <p>AFPS 05 Pension: £<span id="pension05">0</span></p>
+      <p>AFPS 15 Pension: £<span id="pension15">0</span></p>
+      <p>Civilian Pension (pot): £<span id="civilianPension">0</span></p>
+      <p><strong>Total Annual Pension: £<span id="totalPension">0</span></strong></p>
+      <p><strong>Estimated Monthly Income: £<span id="monthlyPension">0</span></strong></p>
+    </div>
+
+    <div id="summaryBox" class="summary-box">
+      <h3>Your Estimated Retirement Summary</h3>
+      <p id="summaryText">Adjust the sliders to see your pension estimate here.</p>
+    </div>
+    <div class="chart-section">
+  <h3>Pension Breakdown</h3>
+  <canvas id="pensionChart" width="400" height="300"></canvas>
+</div>
   </body>
 </html>
+
+
